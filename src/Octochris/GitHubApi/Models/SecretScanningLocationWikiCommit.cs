@@ -15,7 +15,7 @@ namespace GitHub.Api.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>SHA-1 hash ID of the associated blob</summary>
+        /// <summary>Object ID of the associated blob</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BlobSha { get; set; }
@@ -23,7 +23,7 @@ namespace GitHub.Api.Models
 #else
         public string BlobSha { get; set; }
 #endif
-        /// <summary>SHA-1 hash ID of the associated commit</summary>
+        /// <summary>Object ID of the associated commit</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CommitSha { get; set; }

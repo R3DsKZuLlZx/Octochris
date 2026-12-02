@@ -52,6 +52,18 @@ namespace GitHub.Api.Models
 #else
         public string Sku { get; set; }
 #endif
+        /// <summary>Raw cache read tokens, without pricing or discount adjustments.</summary>
+        public long? TokenCacheRead { get; set; }
+        /// <summary>Raw cache creation tokens, excluding extended cache creation.</summary>
+        public long? TokenCacheWrite { get; set; }
+        /// <summary>Raw image input tokens, without pricing or discount adjustments.</summary>
+        public long? TokenImageInput { get; set; }
+        /// <summary>Raw image output tokens, without pricing or discount adjustments.</summary>
+        public long? TokenImageOutput { get; set; }
+        /// <summary>Raw input tokens, without pricing or discount adjustments.</summary>
+        public long? TokenInput { get; set; }
+        /// <summary>Raw output tokens, without pricing or discount adjustments.</summary>
+        public long? TokenOutput { get; set; }
         /// <summary>Unit type of the usage line item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,6 +107,12 @@ namespace GitHub.Api.Models
                 { "pricePerUnit", n => { PricePerUnit = n.GetDoubleValue(); } },
                 { "product", n => { Product = n.GetStringValue(); } },
                 { "sku", n => { Sku = n.GetStringValue(); } },
+                { "tokenCacheRead", n => { TokenCacheRead = n.GetLongValue(); } },
+                { "tokenCacheWrite", n => { TokenCacheWrite = n.GetLongValue(); } },
+                { "tokenImageInput", n => { TokenImageInput = n.GetLongValue(); } },
+                { "tokenImageOutput", n => { TokenImageOutput = n.GetLongValue(); } },
+                { "tokenInput", n => { TokenInput = n.GetLongValue(); } },
+                { "tokenOutput", n => { TokenOutput = n.GetLongValue(); } },
                 { "unitType", n => { UnitType = n.GetStringValue(); } },
             };
         }
@@ -115,6 +133,12 @@ namespace GitHub.Api.Models
             writer.WriteDoubleValue("pricePerUnit", PricePerUnit);
             writer.WriteStringValue("product", Product);
             writer.WriteStringValue("sku", Sku);
+            writer.WriteLongValue("tokenCacheRead", TokenCacheRead);
+            writer.WriteLongValue("tokenCacheWrite", TokenCacheWrite);
+            writer.WriteLongValue("tokenImageInput", TokenImageInput);
+            writer.WriteLongValue("tokenImageOutput", TokenImageOutput);
+            writer.WriteLongValue("tokenInput", TokenInput);
+            writer.WriteLongValue("tokenOutput", TokenOutput);
             writer.WriteStringValue("unitType", UnitType);
             writer.WriteAdditionalData(AdditionalData);
         }

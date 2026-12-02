@@ -46,7 +46,7 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutomationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?page*,per_page*,type*}", pathParameters)
+        public AutomationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?is_tag_membership_included*,page*,per_page*,tag_id*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -54,7 +54,7 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AutomationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?page*,per_page*,type*}", rawUrl)
+        public AutomationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agents/repos/{owner}/{repo}/automations{?is_tag_membership_included*,page*,per_page*,tag_id*,type*}", rawUrl)
         {
         }
         /// <summary>
@@ -66,7 +66,12 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations408Error">When receiving a 408 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations422Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations429Error">When receiving a 429 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations503Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsGetResponse?> GetAsAutomationsGetResponseAsync(Action<RequestConfiguration<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsRequestBuilder.AutomationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -81,7 +86,12 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
             {
                 { "400", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations400Error.CreateFromDiscriminatorValue },
                 { "401", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations401Error.CreateFromDiscriminatorValue },
+                { "403", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations403Error.CreateFromDiscriminatorValue },
                 { "404", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations404Error.CreateFromDiscriminatorValue },
+                { "408", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations408Error.CreateFromDiscriminatorValue },
+                { "422", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations422Error.CreateFromDiscriminatorValue },
+                { "429", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations429Error.CreateFromDiscriminatorValue },
+                { "503", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations503Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsGetResponse>(requestInfo, global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -94,7 +104,12 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations401Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations408Error">When receiving a 408 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations422Error">When receiving a 422 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations429Error">When receiving a 429 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations503Error">When receiving a 503 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAutomationsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,7 +125,12 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
             {
                 { "400", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations400Error.CreateFromDiscriminatorValue },
                 { "401", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations401Error.CreateFromDiscriminatorValue },
+                { "403", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations403Error.CreateFromDiscriminatorValue },
                 { "404", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations404Error.CreateFromDiscriminatorValue },
+                { "408", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations408Error.CreateFromDiscriminatorValue },
+                { "422", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations422Error.CreateFromDiscriminatorValue },
+                { "429", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations429Error.CreateFromDiscriminatorValue },
+                { "503", global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Automations503Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsResponse>(requestInfo, global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
@@ -239,12 +259,25 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Opt into tag membership fields: tag_ids, unavailable_tag_ids and tag_membership_version. Unavailable tag storage or policy returns an error, not an empty membership. Omit to preserve the legacy response.</summary>
+            [QueryParameter("is_tag_membership_included")]
+            public bool? IsTagMembershipIncluded { get; set; }
             /// <summary>The page number of the results to fetch.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
             /// <summary>The number of results per page (max 100).</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
+            /// <summary>Filter automations by one active tag ID. Tag membership fields are included. Authorization and tag filtering precede totals and pagination. Omit to include both tagged and untagged automations. Names and special Untagged values are not supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("tag_id")]
+            public string? TagId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("tag_id")]
+            public string TagId { get; set; }
+#endif
             /// <summary>Filter automations by type. `personal` returns automations owned by their creator, `shared` returns automations owned by the repository. Omit to return both.</summary>
             [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
