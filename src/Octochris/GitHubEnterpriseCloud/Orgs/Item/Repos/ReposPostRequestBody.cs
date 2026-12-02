@@ -52,6 +52,8 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.Repos
 #endif
         /// <summary>Whether downloads are enabled.</summary>
         public bool? HasDownloads { get; set; }
+        /// <summary>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.- `sha1` - Use the SHA-1 hash algorithm.- `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.&gt; [!NOTE]&gt; Repositories with the SHA-256 hash algorithm are in preview and subject to change.</summary>
+        public global::GitHub.EnterpriseCloud.Orgs.Item.Repos.ReposPostRequestBody_hash_algorithm? HashAlgorithm { get; set; }
         /// <summary>Either `true` to enable issues for this repository or `false` to disable them.</summary>
         public bool? HasIssues { get; set; }
         /// <summary>Either `true` to enable projects for this repository or `false` to disable them. **Note:** If you&apos;re creating a repository in an organization that has disabled repository projects, the default is `false`, and if you pass `true`, the API returns an error.</summary>
@@ -152,6 +154,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.Repos
                 { "has_issues", n => { HasIssues = n.GetBoolValue(); } },
                 { "has_projects", n => { HasProjects = n.GetBoolValue(); } },
                 { "has_wiki", n => { HasWiki = n.GetBoolValue(); } },
+                { "hash_algorithm", n => { HashAlgorithm = n.GetEnumValue<global::GitHub.EnterpriseCloud.Orgs.Item.Repos.ReposPostRequestBody_hash_algorithm>(); } },
                 { "homepage", n => { Homepage = n.GetStringValue(); } },
                 { "is_template", n => { IsTemplate = n.GetBoolValue(); } },
                 { "license_template", n => { LicenseTemplate = n.GetStringValue(); } },
@@ -183,6 +186,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.Repos
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("gitignore_template", GitignoreTemplate);
             writer.WriteBoolValue("has_downloads", HasDownloads);
+            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Orgs.Item.Repos.ReposPostRequestBody_hash_algorithm>("hash_algorithm", HashAlgorithm);
             writer.WriteBoolValue("has_issues", HasIssues);
             writer.WriteBoolValue("has_projects", HasProjects);
             writer.WriteBoolValue("has_wiki", HasWiki);

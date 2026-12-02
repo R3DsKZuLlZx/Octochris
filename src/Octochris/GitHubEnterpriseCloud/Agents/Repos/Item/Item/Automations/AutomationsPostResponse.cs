@@ -71,6 +71,22 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
 #endif
         /// <summary>When true, event-triggered runs require the event actor to have repo write permission, even when the org&apos;s allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as the automation owner.</summary>
         public bool? RequireActorWritePermission { get; set; }
+        /// <summary>Active tag IDs on a repository read that includes tag membership fields. Empty does not exclude unavailable stored references; unavailable_tag_ids lists those references. Absent is not evidence that the automation is untagged.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? TagIds { get; set; }
+#nullable restore
+#else
+        public List<string> TagIds { get; set; }
+#endif
+        /// <summary>Opaque membership version, separate from catalog and automation revision versions.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TagMembershipVersion { get; set; }
+#nullable restore
+#else
+        public string TagMembershipVersion { get; set; }
+#endif
         /// <summary>The tools available to the automation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +105,14 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
 #endif
         /// <summary>The type of automation. `personal` keeps it private to its creator and its runs act as that user. `shared` makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as the Copilot app rather than as a person.</summary>
         public global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsPostResponse_type? Type { get; private set; }
+        /// <summary>Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a repository read that includes tag membership fields. These references count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? UnavailableTagIds { get; set; }
+#nullable restore
+#else
+        public List<string> UnavailableTagIds { get; set; }
+#endif
         /// <summary>When the automation was last updated.</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
         /// <summary>
@@ -128,9 +152,12 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
                 { "prompt", n => { Prompt = n.GetStringValue(); } },
                 { "reasoning_effort", n => { ReasoningEffort = n.GetStringValue(); } },
                 { "require_actor_write_permission", n => { RequireActorWritePermission = n.GetBoolValue(); } },
+                { "tag_ids", n => { TagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "tag_membership_version", n => { TagMembershipVersion = n.GetStringValue(); } },
                 { "tools", n => { Tools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "triggers", n => { Triggers = n.GetObjectValue<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsPostResponse_triggers>(global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsPostResponse_triggers.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsPostResponse_type>(); } },
+                { "unavailable_tag_ids", n => { UnavailableTagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -151,8 +178,11 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
             writer.WriteStringValue("prompt", Prompt);
             writer.WriteStringValue("reasoning_effort", ReasoningEffort);
             writer.WriteBoolValue("require_actor_write_permission", RequireActorWritePermission);
+            writer.WriteCollectionOfPrimitiveValues<string>("tag_ids", TagIds);
+            writer.WriteStringValue("tag_membership_version", TagMembershipVersion);
             writer.WriteCollectionOfPrimitiveValues<string>("tools", Tools);
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AutomationsPostResponse_triggers>("triggers", Triggers);
+            writer.WriteCollectionOfPrimitiveValues<string>("unavailable_tag_ids", UnavailableTagIds);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteAdditionalData(AdditionalData);
         }
