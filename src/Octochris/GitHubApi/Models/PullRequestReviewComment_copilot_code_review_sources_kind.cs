@@ -19,5 +19,9 @@ namespace GitHub.Api.Models
         #pragma warning disable CS1591
         CUSTOM_INSTRUCTIONS,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CUSTOM_AGENT")]
+        #pragma warning disable CS1591
+        CUSTOM_AGENT,
+        #pragma warning restore CS1591
     }
 }

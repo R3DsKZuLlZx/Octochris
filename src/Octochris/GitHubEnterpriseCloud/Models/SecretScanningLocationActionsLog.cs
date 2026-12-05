@@ -15,10 +15,28 @@ namespace GitHub.EnterpriseCloud.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The head commit SHA captured for the workflow run, or null when unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CommitSha { get; set; }
+#nullable restore
+#else
+        public string CommitSha { get; set; }
+#endif
         /// <summary>The one-based column at which the secret ends within the end line of the raw job log.</summary>
         public double? EndColumn { get; set; }
         /// <summary>Line number at which the secret ends in the raw job log.</summary>
         public double? EndLine { get; set; }
+        /// <summary>The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? HtmlUrl { get; set; }
+#nullable restore
+#else
+        public string HtmlUrl { get; set; }
+#endif
+        /// <summary>The ID of the job containing the log.</summary>
+        public long? JobId { get; set; }
         /// <summary>The workflow definition path. Dynamically generated workflows can have a synthetic path.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,6 +49,8 @@ namespace GitHub.EnterpriseCloud.Models
         public double? StartColumn { get; set; }
         /// <summary>Line number at which the secret starts in the raw job log.</summary>
         public double? StartLine { get; set; }
+        /// <summary>The ID of the workflow run containing the log, or null when unavailable.</summary>
+        public long? WorkflowRunId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::GitHub.EnterpriseCloud.Models.SecretScanningLocationActionsLog"/> and sets the default values.
         /// </summary>
@@ -56,11 +76,15 @@ namespace GitHub.EnterpriseCloud.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "commit_sha", n => { CommitSha = n.GetStringValue(); } },
                 { "end_column", n => { EndColumn = n.GetDoubleValue(); } },
                 { "end_line", n => { EndLine = n.GetDoubleValue(); } },
+                { "html_url", n => { HtmlUrl = n.GetStringValue(); } },
+                { "job_id", n => { JobId = n.GetLongValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "start_column", n => { StartColumn = n.GetDoubleValue(); } },
                 { "start_line", n => { StartLine = n.GetDoubleValue(); } },
+                { "workflow_run_id", n => { WorkflowRunId = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -70,11 +94,15 @@ namespace GitHub.EnterpriseCloud.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("commit_sha", CommitSha);
             writer.WriteDoubleValue("end_column", EndColumn);
             writer.WriteDoubleValue("end_line", EndLine);
+            writer.WriteStringValue("html_url", HtmlUrl);
+            writer.WriteLongValue("job_id", JobId);
             writer.WriteStringValue("path", Path);
             writer.WriteDoubleValue("start_column", StartColumn);
             writer.WriteDoubleValue("start_line", StartLine);
+            writer.WriteLongValue("workflow_run_id", WorkflowRunId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
