@@ -8,7 +8,7 @@ using System;
 namespace GitHub.Api.Repos.Item.Item.Generate
 {
     /// <summary>
-    /// The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.During rollout, this parameter is available only for organization-owned repositories when template repository custom properties support has been enabled for the destination organization. Otherwise, providing this parameter returns HTTP 422.
+    /// The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.This parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GeneratePostRequestBody_custom_properties : IAdditionalDataHolder, IParsable

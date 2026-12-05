@@ -14,6 +14,14 @@ namespace GitHub.EnterpriseCloud.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ContributorId { get; set; }
+#nullable restore
+#else
+        public string ContributorId { get; set; }
+#endif
         /// <summary>The kind of contributing source.</summary>
         public global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_kind? Kind { get; set; }
         /// <summary>The reported source name, or &quot;custom instructions&quot; for CUSTOM_INSTRUCTIONS. Copilot Dreaming&apos;s reviewer agent and checks skill are reported as one SKILL source named &quot;Copilot dreaming&quot;.</summary>
@@ -32,6 +40,16 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public string Path { get; set; }
 #endif
+        /// <summary>The display name of the plugin that supplied the custom agent, if known.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PluginName { get; set; }
+#nullable restore
+#else
+        public string PluginName { get; set; }
+#endif
+        /// <summary>Where the custom agent comes from, if known.</summary>
+        public global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_scope? Scope { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources"/> and sets the default values.
         /// </summary>
@@ -57,9 +75,12 @@ namespace GitHub.EnterpriseCloud.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "contributor_id", n => { ContributorId = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_kind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
+                { "plugin_name", n => { PluginName = n.GetStringValue(); } },
+                { "scope", n => { Scope = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_scope>(); } },
             };
         }
         /// <summary>
@@ -69,9 +90,12 @@ namespace GitHub.EnterpriseCloud.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("contributor_id", ContributorId);
             writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_kind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("path", Path);
+            writer.WriteStringValue("plugin_name", PluginName);
+            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.ReviewComment_copilot_code_review_sources_scope>("scope", Scope);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

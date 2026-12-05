@@ -14,7 +14,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Generate
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.During rollout, this parameter is available only for organization-owned repositories when template repository custom properties support has been enabled for the destination organization. Otherwise, providing this parameter returns HTTP 422.</summary>
+        /// <summary>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.This parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::GitHub.EnterpriseCloud.Repos.Item.Item.Generate.GeneratePostRequestBody_custom_properties? CustomProperties { get; set; }

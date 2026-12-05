@@ -8,7 +8,7 @@ using System;
 namespace GitHub.Api.Models
 {
     /// <summary>
-    /// &gt; [!NOTE]&gt; `require_lockfile` is in beta and subject to change.Require workflows to use a lockfile.
+    /// Require workflows to use a lockfile.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ActionsRuleRequireLockfile : IAdditionalDataHolder, IParsable
