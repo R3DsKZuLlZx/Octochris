@@ -25,6 +25,14 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public string CustomPatternVersion { get; set; }
 #endif
+        /// <summary>The most recent dry run of the custom pattern. `null` if the custom pattern has no dry run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::GitHub.EnterpriseCloud.Models.SecretScanningCustomPatternWithDryRun_dry_run? DryRun { get; set; }
+#nullable restore
+#else
+        public global::GitHub.EnterpriseCloud.Models.SecretScanningCustomPatternWithDryRun_dry_run DryRun { get; set; }
+#endif
         /// <summary>The end delimiter regex for the custom pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,6 +124,7 @@ namespace GitHub.EnterpriseCloud.Models
             {
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "custom_pattern_version", n => { CustomPatternVersion = n.GetStringValue(); } },
+                { "dry_run", n => { DryRun = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.SecretScanningCustomPatternWithDryRun_dry_run>(global::GitHub.EnterpriseCloud.Models.SecretScanningCustomPatternWithDryRun_dry_run.CreateFromDiscriminatorValue); } },
                 { "end_delimiter", n => { EndDelimiter = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "must_match", n => { MustMatch = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -138,6 +147,7 @@ namespace GitHub.EnterpriseCloud.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("custom_pattern_version", CustomPatternVersion);
+            writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.SecretScanningCustomPatternWithDryRun_dry_run>("dry_run", DryRun);
             writer.WriteStringValue("end_delimiter", EndDelimiter);
             writer.WriteIntValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("must_match", MustMatch);
