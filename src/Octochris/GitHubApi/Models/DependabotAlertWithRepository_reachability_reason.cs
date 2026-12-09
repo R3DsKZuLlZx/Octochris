@@ -59,5 +59,9 @@ namespace GitHub.Api.Models
         #pragma warning disable CS1591
         Potentially_reachable_unresolved_dynamic_call,
         #pragma warning restore CS1591
+        [EnumMember(Value = "potentially_reachable_vulnerability_not_reviewable")]
+        #pragma warning disable CS1591
+        Potentially_reachable_vulnerability_not_reviewable,
+        #pragma warning restore CS1591
     }
 }
