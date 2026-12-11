@@ -92,6 +92,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Pages.Builds
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Models.PageBuildStatus"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Models.ValidationError">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::GitHub.EnterpriseCloud.Models.PageBuildStatus?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -102,7 +103,11 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Pages.Builds
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Models.PageBuildStatus>(requestInfo, global::GitHub.EnterpriseCloud.Models.PageBuildStatus.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "422", global::GitHub.EnterpriseCloud.Models.ValidationError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Models.PageBuildStatus>(requestInfo, global::GitHub.EnterpriseCloud.Models.PageBuildStatus.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Lists builts of a GitHub Enterprise Cloud Pages site.OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
