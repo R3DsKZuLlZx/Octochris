@@ -14,6 +14,14 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Transfer
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::GitHub.EnterpriseCloud.Repos.Item.Item.Transfer.TransferPostRequestBody_custom_properties? CustomProperties { get; set; }
+#nullable restore
+#else
+        public global::GitHub.EnterpriseCloud.Repos.Item.Item.Transfer.TransferPostRequestBody_custom_properties CustomProperties { get; set; }
+#endif
         /// <summary>The new name to be given to the repository.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -63,6 +71,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Transfer
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "custom_properties", n => { CustomProperties = n.GetObjectValue<global::GitHub.EnterpriseCloud.Repos.Item.Item.Transfer.TransferPostRequestBody_custom_properties>(global::GitHub.EnterpriseCloud.Repos.Item.Item.Transfer.TransferPostRequestBody_custom_properties.CreateFromDiscriminatorValue); } },
                 { "new_name", n => { NewName = n.GetStringValue(); } },
                 { "new_owner", n => { NewOwner = n.GetStringValue(); } },
                 { "team_ids", n => { TeamIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -75,6 +84,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.Transfer
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Repos.Item.Item.Transfer.TransferPostRequestBody_custom_properties>("custom_properties", CustomProperties);
             writer.WriteStringValue("new_name", NewName);
             writer.WriteStringValue("new_owner", NewOwner);
             writer.WriteCollectionOfPrimitiveValues<int?>("team_ids", TeamIds);
