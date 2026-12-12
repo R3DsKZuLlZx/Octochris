@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AvailableTools;
 using GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AvailableTriggers;
+using GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Configuration;
 using GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Item;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
@@ -28,6 +29,11 @@ namespace GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations
         public global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AvailableTriggers.AvailableTriggersRequestBuilder AvailableTriggers
         {
             get => new global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.AvailableTriggers.AvailableTriggersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The configuration property</summary>
+        public global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Configuration.ConfigurationRequestBuilder Configuration
+        {
+            get => new global::GitHub.EnterpriseCloud.Agents.Repos.Item.Item.Automations.Configuration.ConfigurationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the GitHub.EnterpriseCloud.agents.repos.item.item.automations.item collection</summary>
         /// <param name="position">The unique identifier of the automation.</param>
