@@ -63,5 +63,9 @@ namespace GitHub.Api.Models
         #pragma warning disable CS1591
         Potentially_reachable_vulnerability_not_reviewable,
         #pragma warning restore CS1591
+        [EnumMember(Value = "potentially_reachable_minified_files_function")]
+        #pragma warning disable CS1591
+        Potentially_reachable_minified_files_function,
+        #pragma warning restore CS1591
     }
 }

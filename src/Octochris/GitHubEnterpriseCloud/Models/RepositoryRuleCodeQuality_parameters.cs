@@ -14,7 +14,7 @@ namespace GitHub.EnterpriseCloud.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</summary>
+        /// <summary>The lowest severity of code quality findings that must be fixed or dismissed before merging. &quot;All&quot; also includes findings without a severity.</summary>
         public global::GitHub.EnterpriseCloud.Models.RepositoryRuleCodeQuality_parameters_severity? Severity { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::GitHub.EnterpriseCloud.Models.RepositoryRuleCodeQuality_parameters"/> and sets the default values.

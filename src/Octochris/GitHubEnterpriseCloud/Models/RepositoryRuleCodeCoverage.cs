@@ -8,7 +8,7 @@ using System;
 namespace GitHub.EnterpriseCloud.Models
 {
     /// <summary>
-    /// Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.
+    /// Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn&apos;t wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn&apos;t blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RepositoryRuleCodeCoverage : IAdditionalDataHolder, IParsable

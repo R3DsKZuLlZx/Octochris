@@ -34,7 +34,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.SecretScanning.ScanHistory
         {
         }
         /// <summary>
-        /// Lists the latest default incremental and backfill scans by type for a repository.&gt; [!NOTE]&gt; This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+        /// Lists the latest default incremental and backfill scans by type for a repository.Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.&gt; [!NOTE]&gt; This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-secret-scanning-scan-history-for-a-repository" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Models.SecretScanningScanHistory"/></returns>
@@ -58,7 +58,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.SecretScanning.ScanHistory
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Models.SecretScanningScanHistory>(requestInfo, global::GitHub.EnterpriseCloud.Models.SecretScanningScanHistory.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the latest default incremental and backfill scans by type for a repository.&gt; [!NOTE]&gt; This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+        /// Lists the latest default incremental and backfill scans by type for a repository.Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.&gt; [!NOTE]&gt; This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
