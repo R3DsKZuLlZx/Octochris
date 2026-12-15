@@ -34,7 +34,7 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.Revok
         {
         }
         /// <summary>
-        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.Only one enterprise-wide credential revocation or deletion operation can be queuedor running at a time. Conflicting requests return `409 Conflict`.This covers the parent job; deferred audit or cleanup work may continue after it finishes.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/credential-authorizations#revoke-all-credential-authorizations-for-an-enterprise" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllPostResponse"/></returns>
@@ -43,7 +43,9 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.Revok
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 403 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 404 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 409 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 422 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllPostResponse?> PostAsRevokeAllPostResponseAsync(global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,12 +61,14 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.Revok
             {
                 { "403", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
                 { "404", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
+                { "409", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
                 { "422", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
+                { "503", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllPostResponse>(requestInfo, global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.Only one enterprise-wide credential revocation or deletion operation can be queuedor running at a time. Conflicting requests return `409 Conflict`.This covers the parent job; deferred audit or cleanup work may continue after it finishes.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/credential-authorizations#revoke-all-credential-authorizations-for-an-enterprise" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllResponse"/></returns>
@@ -73,7 +77,9 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.Revok
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 403 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 404 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 409 status code</exception>
         /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 422 status code</exception>
+        /// <exception cref="global::GitHub.EnterpriseCloud.Models.BasicError">When receiving a 503 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRevokeAllPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,12 +96,14 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.Revok
             {
                 { "403", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
                 { "404", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
+                { "409", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
                 { "422", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
+                { "503", global::GitHub.EnterpriseCloud.Models.BasicError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllResponse>(requestInfo, global::GitHub.EnterpriseCloud.Enterprises.Item.CredentialAuthorizations.RevokeAll.RevokeAllResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+        /// Revokes all credential authorizations for all organizations within the enterprise.This includes any guest, outside, or repository collaborators.For Enterprise Managed User (EMU) enterprises, you can optionally also destroy allcredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by settingthe `revoke_credentials` parameter to `true`.This operation is performed asynchronously. A background job will be queued to processthe revocations.Only one enterprise-wide credential revocation or deletion operation can be queuedor running at a time. Conflicting requests return `409 Conflict`.This covers the parent job; deferred audit or cleanup work may continue after it finishes.&gt; [!WARNING]&gt; If you use a personal access token to call this endpoint, that token may also be&gt; revoked or destroyed as part of this operation.The authenticated user must be an enterprise owner or have the `write_enterprise_credentials` permission to use this endpoint.OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

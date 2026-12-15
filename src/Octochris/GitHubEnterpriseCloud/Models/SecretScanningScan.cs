@@ -27,7 +27,7 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public string Status { get; set; }
 #endif
-        /// <summary>The type of scan</summary>
+        /// <summary>The type of content scanned: `git`, `issues`, `pull-requests`, `discussions`, `wiki`, or `mixed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }

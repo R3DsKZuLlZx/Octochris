@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace GitHub.Api.Models
 {
-    /// <summary>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</summary>
+    /// <summary>The lowest severity of code quality findings that must be fixed or dismissed before merging. &quot;All&quot; also includes findings without a severity.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum RepositoryRuleCodeQuality_parameters_severity
     {

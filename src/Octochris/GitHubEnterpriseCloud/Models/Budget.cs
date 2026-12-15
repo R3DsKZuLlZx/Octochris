@@ -25,7 +25,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The budget amount limit in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get; set; }
-        /// <summary>The name of the entity for the budget (enterprise does not require a name).</summary>
+        /// <summary>For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetEntityName { get; set; }
@@ -43,6 +43,14 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The scope of the budget</summary>
         public global::GitHub.EnterpriseCloud.Models.Budget_budget_scope? BudgetScope { get; set; }
+        /// <summary>The number of users who reached each consumption threshold, keyed by threshold percentage.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::GitHub.EnterpriseCloud.Models.Budget_budget_thresholds? BudgetThresholds { get; set; }
+#nullable restore
+#else
+        public global::GitHub.EnterpriseCloud.Models.Budget_budget_thresholds BudgetThresholds { get; set; }
+#endif
         /// <summary>The type of pricing for the budget</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,6 +111,7 @@ namespace GitHub.EnterpriseCloud.Models
                 { "budget_entity_name", n => { BudgetEntityName = n.GetStringValue(); } },
                 { "budget_product_sku", n => { BudgetProductSku = n.GetStringValue(); } },
                 { "budget_scope", n => { BudgetScope = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.Budget_budget_scope>(); } },
+                { "budget_thresholds", n => { BudgetThresholds = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.Budget_budget_thresholds>(global::GitHub.EnterpriseCloud.Models.Budget_budget_thresholds.CreateFromDiscriminatorValue); } },
                 { "budget_type", n => { BudgetType = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.Budget.Budget_budget_type>(global::GitHub.EnterpriseCloud.Models.Budget.Budget_budget_type.CreateFromDiscriminatorValue); } },
                 { "consumed_amount", n => { ConsumedAmount = n.GetDoubleValue(); } },
                 { "expires_at", n => { ExpiresAt = n.GetDateValue(); } },
@@ -123,6 +132,7 @@ namespace GitHub.EnterpriseCloud.Models
             writer.WriteStringValue("budget_entity_name", BudgetEntityName);
             writer.WriteStringValue("budget_product_sku", BudgetProductSku);
             writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.Budget_budget_scope>("budget_scope", BudgetScope);
+            writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.Budget_budget_thresholds>("budget_thresholds", BudgetThresholds);
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.Budget.Budget_budget_type>("budget_type", BudgetType);
             writer.WriteDoubleValue("consumed_amount", ConsumedAmount);
             writer.WriteDateValue("expires_at", ExpiresAt);

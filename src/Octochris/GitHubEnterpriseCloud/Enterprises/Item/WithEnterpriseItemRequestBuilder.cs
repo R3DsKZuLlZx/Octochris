@@ -28,6 +28,7 @@ using GitHub.EnterpriseCloud.Enterprises.Item.OrgProperties;
 using GitHub.EnterpriseCloud.Enterprises.Item.Properties;
 using GitHub.EnterpriseCloud.Enterprises.Item.Rulesets;
 using GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning;
+using GitHub.EnterpriseCloud.Enterprises.Item.ServerLicenses;
 using GitHub.EnterpriseCloud.Enterprises.Item.Settings;
 using GitHub.EnterpriseCloud.Enterprises.Item.Teams;
 using GitHub.EnterpriseCloud.Enterprises.Item.VisualStudioSubscriptions;
@@ -181,6 +182,11 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item
         public global::GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.SecretScanningRequestBuilder SecretScanning
         {
             get => new global::GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.SecretScanningRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The serverLicenses property</summary>
+        public global::GitHub.EnterpriseCloud.Enterprises.Item.ServerLicenses.ServerLicensesRequestBuilder ServerLicenses
+        {
+            get => new global::GitHub.EnterpriseCloud.Enterprises.Item.ServerLicenses.ServerLicensesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The settings property</summary>
         public global::GitHub.EnterpriseCloud.Enterprises.Item.Settings.SettingsRequestBuilder Settings

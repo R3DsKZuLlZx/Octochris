@@ -24,7 +24,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The budget amount in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get; set; }
-        /// <summary>The name of the entity to apply the budget to</summary>
+        /// <summary>For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetEntityName { get; set; }
@@ -42,6 +42,14 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The type of scope for the budget</summary>
         public global::GitHub.EnterpriseCloud.Models.GetBudget_budget_scope? BudgetScope { get; set; }
+        /// <summary>The logins of users who reached each consumption threshold, keyed by threshold percentage.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::GitHub.EnterpriseCloud.Models.GetBudget_budget_thresholds? BudgetThresholds { get; set; }
+#nullable restore
+#else
+        public global::GitHub.EnterpriseCloud.Models.GetBudget_budget_thresholds BudgetThresholds { get; set; }
+#endif
         /// <summary>The type of pricing for the budget</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,6 +60,8 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The current usage amount counted toward the budget. How usage is calculated may vary by budget type.</summary>
         public double? ConsumedAmount { get; set; }
+        /// <summary>Whether additional user states are available for the budget thresholds.</summary>
+        public bool? HasNextPage { get; set; }
         /// <summary>ID of the budget.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,8 +110,10 @@ namespace GitHub.EnterpriseCloud.Models
                 { "budget_entity_name", n => { BudgetEntityName = n.GetStringValue(); } },
                 { "budget_product_sku", n => { BudgetProductSku = n.GetStringValue(); } },
                 { "budget_scope", n => { BudgetScope = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.GetBudget_budget_scope>(); } },
+                { "budget_thresholds", n => { BudgetThresholds = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.GetBudget_budget_thresholds>(global::GitHub.EnterpriseCloud.Models.GetBudget_budget_thresholds.CreateFromDiscriminatorValue); } },
                 { "budget_type", n => { BudgetType = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.GetBudget.GetBudget_budget_type>(global::GitHub.EnterpriseCloud.Models.GetBudget.GetBudget_budget_type.CreateFromDiscriminatorValue); } },
                 { "consumed_amount", n => { ConsumedAmount = n.GetDoubleValue(); } },
+                { "has_next_page", n => { HasNextPage = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "prevent_further_usage", n => { PreventFurtherUsage = n.GetBoolValue(); } },
                 { "user", n => { User = n.GetStringValue(); } },
@@ -119,8 +131,10 @@ namespace GitHub.EnterpriseCloud.Models
             writer.WriteStringValue("budget_entity_name", BudgetEntityName);
             writer.WriteStringValue("budget_product_sku", BudgetProductSku);
             writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.GetBudget_budget_scope>("budget_scope", BudgetScope);
+            writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.GetBudget_budget_thresholds>("budget_thresholds", BudgetThresholds);
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.GetBudget.GetBudget_budget_type>("budget_type", BudgetType);
             writer.WriteDoubleValue("consumed_amount", ConsumedAmount);
+            writer.WriteBoolValue("has_next_page", HasNextPage);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("prevent_further_usage", PreventFurtherUsage);
             writer.WriteStringValue("user", User);
