@@ -17,7 +17,7 @@ namespace GitHub.EnterpriseCloud.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The date and time the bypass request was created.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>Data describing the push rules that are being requested to be bypassed.</summary>
+        /// <summary>The secrets detected by push protection and where they were found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data>? Data { get; set; }
@@ -79,7 +79,7 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public string RequestType { get; set; }
 #endif
-        /// <summary>The unique identifier for the request type of the bypass request. For example, a commit SHA.</summary>
+        /// <summary>The identifier of the push protection bypass placeholder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResourceIdentifier { get; set; }
@@ -97,7 +97,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The status of the bypass request.</summary>
         public global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_status? Status { get; set; }
-        /// <summary>The url property</summary>
+        /// <summary>The API URL to get the bypass request by its request number.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

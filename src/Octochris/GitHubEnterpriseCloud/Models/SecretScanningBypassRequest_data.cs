@@ -14,25 +14,15 @@ namespace GitHub.EnterpriseCloud.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The branch in the repo where the secret was located during the request.</summary>
+        /// <summary>The locations where push protection detected the secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Branch { get; set; }
+        public List<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_locations>? Locations { get; set; }
 #nullable restore
 #else
-        public string Branch { get; set; }
+        public List<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_locations> Locations { get; set; }
 #endif
-        /// <summary>The reason the bypass was requested.</summary>
-        public global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_bypass_reason? BypassReason { get; set; }
-        /// <summary>The path in the repo where the secret was located during the request.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Path { get; set; }
-#nullable restore
-#else
-        public string Path { get; set; }
-#endif
-        /// <summary>The type of secret that secret scanning detected.</summary>
+        /// <summary>The display name of the detected secret type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SecretType { get; set; }
@@ -65,9 +55,7 @@ namespace GitHub.EnterpriseCloud.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "branch", n => { Branch = n.GetStringValue(); } },
-                { "bypass_reason", n => { BypassReason = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_bypass_reason>(); } },
-                { "path", n => { Path = n.GetStringValue(); } },
+                { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_locations>(global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_locations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "secret_type", n => { SecretType = n.GetStringValue(); } },
             };
         }
@@ -78,9 +66,7 @@ namespace GitHub.EnterpriseCloud.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("branch", Branch);
-            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_bypass_reason>("bypass_reason", BypassReason);
-            writer.WriteStringValue("path", Path);
+            writer.WriteCollectionOfObjectValues<global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest_data_locations>("locations", Locations);
             writer.WriteStringValue("secret_type", SecretType);
             writer.WriteAdditionalData(AdditionalData);
         }
