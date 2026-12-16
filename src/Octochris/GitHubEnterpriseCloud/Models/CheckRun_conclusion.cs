@@ -36,5 +36,9 @@ namespace GitHub.EnterpriseCloud.Models
         #pragma warning disable CS1591
         Action_required,
         #pragma warning restore CS1591
+        [EnumMember(Value = "stale")]
+        #pragma warning disable CS1591
+        Stale,
+        #pragma warning restore CS1591
     }
 }

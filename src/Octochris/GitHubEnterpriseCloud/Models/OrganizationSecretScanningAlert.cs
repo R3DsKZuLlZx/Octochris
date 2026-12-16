@@ -150,8 +150,8 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public global::GitHub.EnterpriseCloud.Models.SimpleRepository Repository { get; set; }
 #endif
-        /// <summary>**Required when the `state` is `resolved`.** The reason for resolving the alert.</summary>
-        public global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolution? Resolution { get; set; }
+        /// <summary>The reason the alert was resolved, or `null` if the alert is open.Only GitHub can set `pattern_edited`, `pattern_deleted`, or `hidden_by_config`.</summary>
+        public global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolutionResponse? Resolution { get; set; }
         /// <summary>The comment that was optionally added when this alert was closed</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -256,7 +256,7 @@ namespace GitHub.EnterpriseCloud.Models
                 { "push_protection_bypassed_at", n => { PushProtectionBypassedAt = n.GetDateTimeOffsetValue(); } },
                 { "push_protection_bypassed_by", n => { PushProtectionBypassedBy = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.NullableSimpleUser>(global::GitHub.EnterpriseCloud.Models.NullableSimpleUser.CreateFromDiscriminatorValue); } },
                 { "repository", n => { Repository = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.SimpleRepository>(global::GitHub.EnterpriseCloud.Models.SimpleRepository.CreateFromDiscriminatorValue); } },
-                { "resolution", n => { Resolution = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolution>(); } },
+                { "resolution", n => { Resolution = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolutionResponse>(); } },
                 { "resolution_comment", n => { ResolutionComment = n.GetStringValue(); } },
                 { "resolved_at", n => { ResolvedAt = n.GetDateTimeOffsetValue(); } },
                 { "resolved_by", n => { ResolvedBy = n.GetObjectValue<global::GitHub.EnterpriseCloud.Models.NullableSimpleUser>(global::GitHub.EnterpriseCloud.Models.NullableSimpleUser.CreateFromDiscriminatorValue); } },
@@ -296,7 +296,7 @@ namespace GitHub.EnterpriseCloud.Models
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.NullableSimpleUser>("push_protection_bypass_request_reviewer", PushProtectionBypassRequestReviewer);
             writer.WriteStringValue("push_protection_bypass_request_reviewer_comment", PushProtectionBypassRequestReviewerComment);
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.SimpleRepository>("repository", Repository);
-            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolution>("resolution", Resolution);
+            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.SecretScanningAlertResolutionResponse>("resolution", Resolution);
             writer.WriteStringValue("resolution_comment", ResolutionComment);
             writer.WriteDateTimeOffsetValue("resolved_at", ResolvedAt);
             writer.WriteObjectValue<global::GitHub.EnterpriseCloud.Models.NullableSimpleUser>("resolved_by", ResolvedBy);

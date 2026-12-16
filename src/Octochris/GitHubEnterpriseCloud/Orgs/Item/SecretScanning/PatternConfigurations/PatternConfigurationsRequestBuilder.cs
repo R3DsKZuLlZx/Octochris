@@ -60,7 +60,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Models.SecretScanningPatternConfiguration>(requestInfo, global::GitHub.EnterpriseCloud.Models.SecretScanningPatternConfiguration.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the secret scanning pattern configurations for an organization.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+        /// Updates the secret scanning pattern configurations for an organization.At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-organization-pattern-configurations" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations.PatternConfigurationsPatchResponse"/></returns>
@@ -94,7 +94,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations.PatternConfigurationsPatchResponse>(requestInfo, global::GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations.PatternConfigurationsPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the secret scanning pattern configurations for an organization.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+        /// Updates the secret scanning pattern configurations for an organization.At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-organization-pattern-configurations" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations.PatternConfigurationsResponse"/></returns>
@@ -148,7 +148,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.SecretScanning.PatternConfigurations
             return requestInfo;
         }
         /// <summary>
-        /// Updates the secret scanning pattern configurations for an organization.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+        /// Updates the secret scanning pattern configurations for an organization.At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.Personal access tokens (classic) need the `write:org` scope to use this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
