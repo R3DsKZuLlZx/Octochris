@@ -128,7 +128,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
             /// <summary>The number of results per page (max 100). For more information, see &quot;[Using pagination in the REST API](https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/using-pagination-in-the-rest-api).&quot;</summary>
             [QueryParameter("per_page")]
             public int? PerPage { get; set; }
-            /// <summary>Filter bypass requests by the handle of the GitHub user who requested the bypass.</summary>
+            /// <summary>Filter alert dismissal requests by the handle of the GitHub user who requested the dismissal.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("requester")]
@@ -152,7 +152,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
             /// <summary>The status of the dismissal request to filter on. When specified, only requests with this status will be returned.</summary>
             [QueryParameter("request_status")]
             public global::GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScanning.GetRequest_statusQueryParameterType? RequestStatusAsGetRequestStatusQueryParameterType { get; set; }
-            /// <summary>Filter bypass requests by the handle of the GitHub user who reviewed the bypass request.</summary>
+            /// <summary>Filter alert dismissal requests by the handle of the GitHub user who reviewed the dismissal request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("reviewer")]
@@ -162,7 +162,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
             [QueryParameter("reviewer")]
             public string Reviewer { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [Obsolete("This property is deprecated, use TimePeriodAsGetTimePeriodQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -173,7 +173,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
             [QueryParameter("time_period")]
             public string TimePeriod { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [QueryParameter("time_period")]
             public global::GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScanning.GetTime_periodQueryParameterType? TimePeriodAsGetTimePeriodQueryParameterType { get; set; }
         }

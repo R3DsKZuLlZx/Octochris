@@ -59,7 +59,7 @@ namespace GitHub.Api.Repos.Item.Item.Forks
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Create a fork for the authenticated user.&gt; [!NOTE]&gt; Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).&gt; [!NOTE]&gt; Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+        /// Create a fork for the authenticated user.&gt; [!NOTE]&gt; Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).&gt; [!NOTE]&gt; Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination.
         /// API method documentation <see href="https://docs.github.com/rest/repos/forks#create-a-fork" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.Api.Models.FullRepository"/></returns>
@@ -107,7 +107,7 @@ namespace GitHub.Api.Repos.Item.Item.Forks
             return requestInfo;
         }
         /// <summary>
-        /// Create a fork for the authenticated user.&gt; [!NOTE]&gt; Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).&gt; [!NOTE]&gt; Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+        /// Create a fork for the authenticated user.&gt; [!NOTE]&gt; Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).&gt; [!NOTE]&gt; Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -24,10 +24,6 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
         #pragma warning disable CS1591
         Expired,
         #pragma warning restore CS1591
-        [EnumMember(Value = "deleted")]
-        #pragma warning disable CS1591
-        Deleted,
-        #pragma warning restore CS1591
         [EnumMember(Value = "denied")]
         #pragma warning disable CS1591
         Denied,

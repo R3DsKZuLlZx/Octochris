@@ -34,7 +34,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
         {
         }
         /// <summary>
-        /// List requests to bypass secret scanning push protection in an org.Delegated bypass must be enabled on repositories in the org and the user must be a bypass reviewer to access this endpoint.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+        /// Lists requests to bypass secret scanning push protection in an organization.The authenticated user must have the &quot;Review and manage secret scanning bypass requests&quot; permission for the organization.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/delegated-bypass#list-bypass-requests-for-secret-scanning-for-an-org" />
         /// </summary>
         /// <returns>A List&lt;global::GitHub.EnterpriseCloud.Models.SecretScanningBypassRequest&gt;</returns>
@@ -61,7 +61,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// List requests to bypass secret scanning push protection in an org.Delegated bypass must be enabled on repositories in the org and the user must be a bypass reviewer to access this endpoint.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+        /// Lists requests to bypass secret scanning push protection in an organization.The authenticated user must have the &quot;Review and manage secret scanning bypass requests&quot; permission for the organization.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,7 +89,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             return new global::GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning.SecretScanningRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List requests to bypass secret scanning push protection in an org.Delegated bypass must be enabled on repositories in the org and the user must be a bypass reviewer to access this endpoint.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+        /// Lists requests to bypass secret scanning push protection in an organization.The authenticated user must have the &quot;Review and manage secret scanning bypass requests&quot; permission for the organization.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SecretScanningRequestBuilderGetQueryParameters 
@@ -120,7 +120,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             [QueryParameter("requester")]
             public string Requester { get; set; }
 #endif
-            /// <summary>The status of the bypass request to filter on. When specified, only requests with this status will be returned.</summary>
+            /// <summary>Filter secret scanning bypass requests by status. Use `open` for pending requests that have not expired.</summary>
             [Obsolete("This property is deprecated, use RequestStatusAsGetRequestStatusQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,7 +131,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             [QueryParameter("request_status")]
             public string RequestStatus { get; set; }
 #endif
-            /// <summary>The status of the bypass request to filter on. When specified, only requests with this status will be returned.</summary>
+            /// <summary>Filter secret scanning bypass requests by status. Use `open` for pending requests that have not expired.</summary>
             [QueryParameter("request_status")]
             public global::GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning.GetRequest_statusQueryParameterType? RequestStatusAsGetRequestStatusQueryParameterType { get; set; }
             /// <summary>Filter bypass requests by the handle of the GitHub user who reviewed the bypass request.</summary>
@@ -144,7 +144,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             [QueryParameter("reviewer")]
             public string Reviewer { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [Obsolete("This property is deprecated, use TimePeriodAsGetTimePeriodQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,7 +155,7 @@ namespace GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning
             [QueryParameter("time_period")]
             public string TimePeriod { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [QueryParameter("time_period")]
             public global::GitHub.EnterpriseCloud.Orgs.Item.BypassRequests.SecretScanning.GetTime_periodQueryParameterType? TimePeriodAsGetTimePeriodQueryParameterType { get; set; }
         }

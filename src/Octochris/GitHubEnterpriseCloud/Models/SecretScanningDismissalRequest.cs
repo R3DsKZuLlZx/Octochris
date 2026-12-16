@@ -17,7 +17,7 @@ namespace GitHub.EnterpriseCloud.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The date and time the dismissal request was created.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>Data describing the secret alert that is being requested to be dismissed.</summary>
+        /// <summary>The secret scanning alert and the reason for requesting dismissal.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::GitHub.EnterpriseCloud.Models.SecretScanningDismissalRequest_data>? Data { get; set; }
@@ -27,7 +27,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The date and time the dismissal request will expire.</summary>
         public DateTimeOffset? ExpiresAt { get; set; }
-        /// <summary>The URL to view the dismissal request in a browser.</summary>
+        /// <summary>The URL to view the secret scanning alert in a browser.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? HtmlUrl { get; set; }
@@ -79,7 +79,7 @@ namespace GitHub.EnterpriseCloud.Models
 #else
         public string RequestType { get; set; }
 #endif
-        /// <summary>The number of the secret scanning alert that was detected.</summary>
+        /// <summary>The number of the secret scanning alert, as a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResourceIdentifier { get; set; }
@@ -97,7 +97,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The status of the dismissal request.</summary>
         public global::GitHub.EnterpriseCloud.Models.SecretScanningDismissalRequest_status? Status { get; set; }
-        /// <summary>The url property</summary>
+        /// <summary>The API URL to get the latest dismissal request for the alert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

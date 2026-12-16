@@ -138,7 +138,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning
             [QueryParameter("requester")]
             public string Requester { get; set; }
 #endif
-            /// <summary>The status of the bypass request to filter on. When specified, only requests with this status will be returned.</summary>
+            /// <summary>Filter secret scanning bypass requests by status. Use `open` for pending requests that have not expired.</summary>
             [Obsolete("This property is deprecated, use RequestStatusAsGetRequestStatusQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,7 +149,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning
             [QueryParameter("request_status")]
             public string RequestStatus { get; set; }
 #endif
-            /// <summary>The status of the bypass request to filter on. When specified, only requests with this status will be returned.</summary>
+            /// <summary>Filter secret scanning bypass requests by status. Use `open` for pending requests that have not expired.</summary>
             [QueryParameter("request_status")]
             public global::GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning.GetRequest_statusQueryParameterType? RequestStatusAsGetRequestStatusQueryParameterType { get; set; }
             /// <summary>Filter bypass requests by the handle of the GitHub user who reviewed the bypass request.</summary>
@@ -162,7 +162,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning
             [QueryParameter("reviewer")]
             public string Reviewer { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [Obsolete("This property is deprecated, use TimePeriodAsGetTimePeriodQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -173,7 +173,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning
             [QueryParameter("time_period")]
             public string TimePeriod { get; set; }
 #endif
-            /// <summary>The time period to filter by.For example, `day` will filter for rule suites that occurred in the past 24 hours, and `week` will filter for rule suites that occurred in the past 7 days (168 hours).</summary>
+            /// <summary>Filter requests by creation time. For example, `day` returns requests created in the past 24 hours.</summary>
             [QueryParameter("time_period")]
             public global::GitHub.EnterpriseCloud.Repos.Item.Item.BypassRequests.SecretScanning.GetTime_periodQueryParameterType? TimePeriodAsGetTimePeriodQueryParameterType { get; set; }
         }

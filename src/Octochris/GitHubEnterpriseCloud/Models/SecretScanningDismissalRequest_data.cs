@@ -24,7 +24,7 @@ namespace GitHub.EnterpriseCloud.Models
 #endif
         /// <summary>The reason the user provided for requesting the dismissal.</summary>
         public global::GitHub.EnterpriseCloud.Models.SecretScanningDismissalRequest_data_reason? Reason { get; set; }
-        /// <summary>The type of secret that secret scanning detected.</summary>
+        /// <summary>The display name of the detected secret type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SecretType { get; set; }

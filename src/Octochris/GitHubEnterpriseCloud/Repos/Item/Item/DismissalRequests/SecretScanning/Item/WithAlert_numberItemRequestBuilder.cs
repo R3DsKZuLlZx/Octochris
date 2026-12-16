@@ -34,7 +34,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
         {
         }
         /// <summary>
-        /// Gets a specific request to dismiss a secret scanning alert in a repository.Delegated alert dismissal must be enabled on the repository and the user must be an org admin, security manager,or have the &quot;Review and manage secret scanning alert dismissal requests&quot; permission to access this endpoint.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+        /// Gets the latest dismissal request for a secret scanning alert in a repository.Delegated alert dismissal must be enabled on the repository. The authenticated user must have read access to the repository&apos;s contents and secret scanning alerts.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
         /// API method documentation <see href="https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/alert-dismissal-requests#get-an-alert-dismissal-request-for-secret-scanning" />
         /// </summary>
         /// <returns>A <see cref="global::GitHub.EnterpriseCloud.Models.SecretScanningDismissalRequest"/></returns>
@@ -127,7 +127,7 @@ namespace GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScannin
             return await RequestAdapter.SendAsync<global::GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScanning.Item.WithAlert_numberResponse>(requestInfo, global::GitHub.EnterpriseCloud.Repos.Item.Item.DismissalRequests.SecretScanning.Item.WithAlert_numberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a specific request to dismiss a secret scanning alert in a repository.Delegated alert dismissal must be enabled on the repository and the user must be an org admin, security manager,or have the &quot;Review and manage secret scanning alert dismissal requests&quot; permission to access this endpoint.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
+        /// Gets the latest dismissal request for a secret scanning alert in a repository.Delegated alert dismissal must be enabled on the repository. The authenticated user must have read access to the repository&apos;s contents and secret scanning alerts.Personal access tokens (classic) need the `security_events` scope to use this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

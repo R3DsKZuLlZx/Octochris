@@ -7,21 +7,21 @@ namespace GitHub.EnterpriseCloud.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SecretScanningDismissalRequest_data_reason
     {
-        [EnumMember(Value = "fixed_later")]
-        #pragma warning disable CS1591
-        Fixed_later,
-        #pragma warning restore CS1591
         [EnumMember(Value = "false_positive")]
         #pragma warning disable CS1591
         False_positive,
         #pragma warning restore CS1591
-        [EnumMember(Value = "tests")]
-        #pragma warning disable CS1591
-        Tests,
-        #pragma warning restore CS1591
         [EnumMember(Value = "revoked")]
         #pragma warning disable CS1591
         Revoked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "used_in_tests")]
+        #pragma warning disable CS1591
+        Used_in_tests,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wont_fix")]
+        #pragma warning disable CS1591
+        Wont_fix,
         #pragma warning restore CS1591
     }
 }
