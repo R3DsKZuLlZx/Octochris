@@ -3,10 +3,14 @@ using System.Runtime.Serialization;
 using System;
 namespace GitHub.Api.Models
 {
-    /// <summary>The default push protection setting for this pattern.</summary>
+    /// <summary>The default push protection setting for this pattern. Always `not-set` for custom patterns.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SecretScanningPatternOverride_default_setting
     {
+        [EnumMember(Value = "not-set")]
+        #pragma warning disable CS1591
+        NotSet,
+        #pragma warning restore CS1591
         [EnumMember(Value = "disabled")]
         #pragma warning disable CS1591
         Disabled,

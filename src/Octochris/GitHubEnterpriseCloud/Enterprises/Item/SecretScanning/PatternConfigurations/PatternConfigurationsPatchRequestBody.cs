@@ -14,7 +14,7 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.PatternConfigur
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Pattern settings for custom patterns.</summary>
+        /// <summary>Settings for custom patterns. `token_type`, `push_protection_setting`, and a non-empty `custom_pattern_version` are required for each pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.PatternConfigurations.PatternConfigurationsPatchRequestBody_custom_pattern_settings>? CustomPatternSettings { get; set; }
@@ -30,7 +30,7 @@ namespace GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.PatternConfigur
 #else
         public string PatternConfigVersion { get; set; }
 #endif
-        /// <summary>Pattern settings for provider patterns.</summary>
+        /// <summary>Settings for provider patterns. `token_type` and `push_protection_setting` are required for each pattern.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::GitHub.EnterpriseCloud.Enterprises.Item.SecretScanning.PatternConfigurations.PatternConfigurationsPatchRequestBody_provider_pattern_settings>? ProviderPatternSettings { get; set; }
