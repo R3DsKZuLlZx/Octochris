@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using GitHub.Api.Enterprises.Item.Copilot.Policies.CodeReview;
 using GitHub.Api.Enterprises.Item.Copilot.Policies.Coding_agent;
+using GitHub.Api.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -25,6 +26,11 @@ namespace GitHub.Api.Enterprises.Item.Copilot.Policies
         public global::GitHub.Api.Enterprises.Item.Copilot.Policies.Coding_agent.Coding_agentRequestBuilder Coding_agent
         {
             get => new global::GitHub.Api.Enterprises.Item.Copilot.Policies.Coding_agent.Coding_agentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The copilot_in_the_cloud property</summary>
+        public global::GitHub.Api.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud.Copilot_in_the_cloudRequestBuilder Copilot_in_the_cloud
+        {
+            get => new global::GitHub.Api.Enterprises.Item.Copilot.Policies.Copilot_in_the_cloud.Copilot_in_the_cloudRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::GitHub.Api.Enterprises.Item.Copilot.Policies.PoliciesRequestBuilder"/> and sets the default values.

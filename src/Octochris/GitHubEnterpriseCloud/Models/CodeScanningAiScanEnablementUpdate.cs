@@ -17,6 +17,8 @@ namespace GitHub.EnterpriseCloud.Models
         public global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_pr_scan? PrScan { get; set; }
         /// <summary>Whether to enable or disable the full repository AI Scan for the repository.</summary>
         public global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_repository_scan? RepositoryScan { get; set; }
+        /// <summary>Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (`repository_scan`) must already be enabled, or be enabled in the same request.</summary>
+        public global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_scheduled_repository_scan? ScheduledRepositoryScan { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -37,6 +39,7 @@ namespace GitHub.EnterpriseCloud.Models
             {
                 { "pr_scan", n => { PrScan = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_pr_scan>(); } },
                 { "repository_scan", n => { RepositoryScan = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_repository_scan>(); } },
+                { "scheduled_repository_scan", n => { ScheduledRepositoryScan = n.GetEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_scheduled_repository_scan>(); } },
             };
         }
         /// <summary>
@@ -48,6 +51,7 @@ namespace GitHub.EnterpriseCloud.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_pr_scan>("pr_scan", PrScan);
             writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_repository_scan>("repository_scan", RepositoryScan);
+            writer.WriteEnumValue<global::GitHub.EnterpriseCloud.Models.CodeScanningAiScanEnablementUpdate_scheduled_repository_scan>("scheduled_repository_scan", ScheduledRepositoryScan);
         }
     }
 }

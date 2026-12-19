@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "ADEDC3B178762220A0C3298A4FAAB02CE495EBD85737C6C67DCFFEBC4BCB80DC680E5EEED75E7E0225937D09DD16FAAD0F63B15E90AF45302C28FBCBA761A231",
+  "descriptionHash": "246A99F7DD5B9D1D4F8134AD3D9623F2FCF6E6EB71A5D2D27A94F4BDEA9DB6430D2E66B4FD2725E969F921FA9FFD35CB48832DBB42C626E10F25FBC0AACAE579",
   "descriptionLocation": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "GitHubApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "GitHub.Api",

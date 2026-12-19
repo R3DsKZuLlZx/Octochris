@@ -19,6 +19,8 @@ namespace GitHub.Api.Models
         public global::GitHub.Api.Models.CodeScanningAiScanEnablement_pr_scan? PrScan { get; set; }
         /// <summary>Whether the full repository AI Scan is enabled for the repository.</summary>
         public global::GitHub.Api.Models.CodeScanningAiScanEnablement_repository_scan? RepositoryScan { get; set; }
+        /// <summary>Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.</summary>
+        public global::GitHub.Api.Models.CodeScanningAiScanEnablement_scheduled_repository_scan? ScheduledRepositoryScan { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::GitHub.Api.Models.CodeScanningAiScanEnablement"/> and sets the default values.
         /// </summary>
@@ -46,6 +48,7 @@ namespace GitHub.Api.Models
             {
                 { "pr_scan", n => { PrScan = n.GetEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_pr_scan>(); } },
                 { "repository_scan", n => { RepositoryScan = n.GetEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_repository_scan>(); } },
+                { "scheduled_repository_scan", n => { ScheduledRepositoryScan = n.GetEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_scheduled_repository_scan>(); } },
             };
         }
         /// <summary>
@@ -57,6 +60,7 @@ namespace GitHub.Api.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_pr_scan>("pr_scan", PrScan);
             writer.WriteEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_repository_scan>("repository_scan", RepositoryScan);
+            writer.WriteEnumValue<global::GitHub.Api.Models.CodeScanningAiScanEnablement_scheduled_repository_scan>("scheduled_repository_scan", ScheduledRepositoryScan);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

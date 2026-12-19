@@ -24,7 +24,15 @@ namespace GitHub.Api.Models
 #endif
         /// <summary>The budget amount in whole dollars. For license-based products, this represents the number of licenses.</summary>
         public int? BudgetAmount { get; set; }
-        /// <summary>For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID.</summary>
+        /// <summary>The cost center UUID. When available, this field is returned by the enterprise get-budget endpoint for `cost_center` and `multi_user_cost_center` budgets.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BudgetEntityId { get; set; }
+#nullable restore
+#else
+        public string BudgetEntityId { get; set; }
+#endif
+        /// <summary>The name of the entity to apply the budget to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetEntityName { get; set; }
@@ -107,6 +115,7 @@ namespace GitHub.Api.Models
             {
                 { "budget_alerting", n => { BudgetAlerting = n.GetObjectValue<global::GitHub.Api.Models.GetBudget_budget_alerting>(global::GitHub.Api.Models.GetBudget_budget_alerting.CreateFromDiscriminatorValue); } },
                 { "budget_amount", n => { BudgetAmount = n.GetIntValue(); } },
+                { "budget_entity_id", n => { BudgetEntityId = n.GetStringValue(); } },
                 { "budget_entity_name", n => { BudgetEntityName = n.GetStringValue(); } },
                 { "budget_product_sku", n => { BudgetProductSku = n.GetStringValue(); } },
                 { "budget_scope", n => { BudgetScope = n.GetEnumValue<global::GitHub.Api.Models.GetBudget_budget_scope>(); } },
@@ -128,6 +137,7 @@ namespace GitHub.Api.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::GitHub.Api.Models.GetBudget_budget_alerting>("budget_alerting", BudgetAlerting);
             writer.WriteIntValue("budget_amount", BudgetAmount);
+            writer.WriteStringValue("budget_entity_id", BudgetEntityId);
             writer.WriteStringValue("budget_entity_name", BudgetEntityName);
             writer.WriteStringValue("budget_product_sku", BudgetProductSku);
             writer.WriteEnumValue<global::GitHub.Api.Models.GetBudget_budget_scope>("budget_scope", BudgetScope);

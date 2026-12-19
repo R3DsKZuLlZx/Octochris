@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9FC08B1F9A756FD577D8517054EA89BCDCCCC771A4200111D95E6E151545ECCDD85DED16C0D201473B4633A75786EC78898C58195288B5A59572761A022C0CD4",
+  "descriptionHash": "C549A27533CF34BA4F33F41EE0CC65165DC755712EDDA9C105B770BCB7F894B1ECEA4D3FDA0F13146F70264D5CA8206F163AF71BC33C311CBF5B5C75D6DF9FF1",
   "descriptionLocation": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/ghec/ghec.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "GitHubEnterpriseCloudClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "GitHub.EnterpriseCloud",
