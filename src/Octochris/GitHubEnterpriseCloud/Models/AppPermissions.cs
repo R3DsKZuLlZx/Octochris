@@ -73,7 +73,7 @@ namespace GitHub.EnterpriseCloud.Models
         public global::GitHub.EnterpriseCloud.Models.AppPermissions_organization_announcement_banners? OrganizationAnnouncementBanners { get; set; }
         /// <summary>The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization.</summary>
         public global::GitHub.EnterpriseCloud.Models.AppPermissions_organization_copilot_agent_settings? OrganizationCopilotAgentSettings { get; set; }
-        /// <summary>The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change.</summary>
+        /// <summary>The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed.</summary>
         public global::GitHub.EnterpriseCloud.Models.AppPermissions_organization_copilot_requests? OrganizationCopilotRequests { get; set; }
         /// <summary>The level of permission to grant the access token for managing access to GitHub Copilot for members of an organization with a Copilot Business subscription. This property is in public preview and is subject to change.</summary>
         public global::GitHub.EnterpriseCloud.Models.AppPermissions_organization_copilot_seat_management? OrganizationCopilotSeatManagement { get; set; }
